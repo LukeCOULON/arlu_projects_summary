@@ -10,7 +10,34 @@ function addTextElement(parent, tagName, className, text) {
   return element;
 }
 
-if (!project) {
+function renderComingSoon(project) {
+  document.title = `${project.name} — Projets ARLU`;
+  document.querySelector('meta[name="description"]').content = project.summary;
+
+  const section = document.createElement("section");
+  section.className = "detail-hero";
+  addTextElement(section, "p", "eyebrow", "Projet en préparation");
+  addTextElement(section, "h1", "", project.name);
+  addTextElement(section, "p", "detail-summary", project.description);
+  addTextElement(section, "p", "eyebrow", "Bientôt disponible");
+  const link = addTextElement(section, "a", "text-link text-link-secondary", "Retour aux projets");
+  link.href = "../index.html";
+  main.append(section);
+}
+
+function renderAvailabilityError(project) {
+  document.title = `${project.name} — Projets ARLU`;
+  const section = document.createElement("section");
+  section.className = "not-found";
+  addTextElement(section, "p", "eyebrow", "Vérification GitHub");
+  addTextElement(section, "h1", "", project.name);
+  addTextElement(section, "p", "detail-summary", "La disponibilité du dépôt ne peut pas être vérifiée pour le moment. Réessayez plus tard.");
+  const link = addTextElement(section, "a", "text-link text-link-secondary", "Retour aux projets");
+  link.href = "../index.html";
+  main.append(section);
+}
+
+function renderNotFound() {
   document.title = "Projet introuvable — ARLU";
   const section = document.createElement("section");
   section.className = "not-found";
@@ -20,7 +47,9 @@ if (!project) {
   const link = addTextElement(section, "a", "text-link text-link-secondary", "Retour au catalogue");
   link.href = "../index.html";
   main.append(section);
-} else {
+}
+
+function renderProject(project) {
   document.title = `${project.name} — Projets ARLU`;
   document.querySelector('meta[name="description"]').content = project.summary;
 
@@ -101,4 +130,33 @@ if (!project) {
   });
   installSection.append(commandGrid);
   main.append(installSection);
+}
+
+if (!project) {
+  renderNotFound();
+} else if (project.githubAvailabilityUrl) {
+  const loading = document.createElement("section");
+  loading.className = "detail-hero";
+  addTextElement(loading, "p", "eyebrow", "Projet en préparation");
+  addTextElement(loading, "h1", "", project.name);
+  addTextElement(loading, "p", "detail-summary", "Vérification de la disponibilité sur GitHub…");
+  main.append(loading);
+
+  fetch(project.githubAvailabilityUrl, {
+    headers: { Accept: "application/vnd.github+json" }
+  }).then((response) => {
+    main.replaceChildren();
+    if (response.status === 404) {
+      renderComingSoon(project);
+    } else if (response.ok) {
+      renderProject(project);
+    } else {
+      renderAvailabilityError(project);
+    }
+  }, () => {
+    main.replaceChildren();
+    renderAvailabilityError(project);
+  });
+} else {
+  renderProject(project);
 }

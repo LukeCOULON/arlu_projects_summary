@@ -225,5 +225,82 @@ window.arluProjects = [
     source: "repo_update/native_qrcode_pygenerator",
     github: "https://github.com/LukeCOULON/native_qrcode_pygenerator",
     page: "pages/qrnativegen.html"
+  },
+  {
+    id: "hometransfert",
+    name: "Hometransfer by ARLU",
+    category: "Partage de fichiers",
+    summary: "Un service à héberger chez soi pour transférer des fichiers et partager des liens.",
+    description: "Hometransfer permet d'envoyer des fichiers, de partager des liens temporaires ou de gérer un drive personnel depuis une application web auto-hébergée.",
+    features: [
+      "Transférer des fichiers avec des liens temporaires",
+      "Créer un compte et gérer un drive personnel",
+      "Partager un fichier du drive avec un lien révocable",
+      "Générer localement des QR codes de partage",
+      "Gérer les comptes réservés et consulter des statistiques d'administration",
+      "Choisir entre les thèmes clair et sombre"
+    ],
+    requirements: "Python 3.10 ou plus récent et un accès Internet pendant l'installation. L'installateur prépare l'environnement, les dépendances et la base SQLite.",
+    commands: [
+      {
+        label: "Télécharger et installer",
+        platform: "Linux / macOS",
+        command: "git clone https://github.com/lukecoulon/arlu-hometransfert.git\ncd arlu-hometransfert\npython3 setup.py"
+      },
+      {
+        label: "Télécharger et installer",
+        platform: "Windows",
+        command: "git clone https://github.com/lukecoulon/arlu-hometransfert.git\ncd arlu-hometransfert\npy -3 setup.py"
+      },
+      {
+        label: "Lancer le service",
+        platform: "Après installation",
+        command: "python start.py"
+      }
+    ],
+    platform: "Application web auto-hébergée",
+    technology: "Python, Flask, SQLite",
+    source: "hometransfert",
+    github: "https://github.com/lukecoulon/arlu-hometransfert",
+    page: "pages/hometransfert.html"
+  },
+  {
+    id: "arlu-multideploy",
+    name: "ARLU MultiDeploy",
+    category: "Gestion de déploiements",
+    summary: "Une interface de bureau en préparation pour gérer plusieurs projets web depuis un tableau de bord.",
+    description: "ARLU MultiDeploy rassemble dans une interface de bureau les réglages, commandes et outils de déploiement de plusieurs projets web.",
+    features: [
+      "Ajouter des projets depuis Git, une archive ZIP ou un dossier",
+      "Configurer les serveurs, ports et options de déploiement de chaque site",
+      "Ouvrir une console dédiée à chaque projet",
+      "Démarrer et arrêter les sites avec Web Deploy Kit",
+      "Suivre l'espace utilisé et consulter les journaux",
+      "Exporter un projet en archive ZIP"
+    ],
+    requirements: "Python 3.10 ou plus récent et Tkinter. Git est nécessaire pour cloner des dépôts. Aucun paquet Python externe n'est requis.",
+    commands: [
+      {
+        label: "Télécharger et installer",
+        platform: "Linux / macOS",
+        command: "git clone https://github.com/lukecoulon/arlu-multideploy.git\ncd arlu-multideploy\npython3 setup.py"
+      },
+      {
+        label: "Télécharger et installer",
+        platform: "Windows",
+        command: "git clone https://github.com/lukecoulon/arlu-multideploy.git\ncd arlu-multideploy\npy -3 setup.py"
+      },
+      {
+        label: "Lancer après installation",
+        platform: "Linux / macOS",
+        command: ".venv/bin/python app.py"
+      }
+    ],
+    platform: "Windows, Linux et macOS",
+    technology: "Python, Tkinter",
+    source: "arlu_multideploy",
+    github: "https://github.com/lukecoulon/arlu-multideploy",
+    githubAvailabilityUrl: "https://api.github.com/repos/lukecoulon/arlu-multideploy",
+    page: "pages/arlu-multideploy.html"
   }
 ];
